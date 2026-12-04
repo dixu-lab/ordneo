@@ -62,6 +62,24 @@ impl Quantity {
         self.0.checked_sub(other.0).map(Self)
     }
 }
+impl Price {
+    pub fn zero() -> Self {
+        Self(0)
+    }
+
+    pub fn new(value: u64) -> Self {
+        Self(value)
+    }
+    pub fn checked_add(self, other: Self) -> Option<Self> {
+        self.0.checked_add(other.0).map(Self)
+    }
+    pub fn checked_sub(self, other: Self) -> Option<Self> {
+        self.0.checked_sub(other.0).map(Self)
+    }
+    pub fn checked_div(self, other: u64) -> Option<Self> {
+        self.0.checked_div(other).map(Self)
+    }
+}
 impl std::iter::Sum for Quantity {
     fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
         Quantity(iter.map(|q| q.0).sum())
