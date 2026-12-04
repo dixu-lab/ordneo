@@ -62,6 +62,11 @@ impl Quantity {
         self.0.checked_sub(other.0).map(Self)
     }
 }
+impl std::iter::Sum for Quantity {
+    fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
+        Quantity(iter.map(|q| q.0).sum())
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Side{

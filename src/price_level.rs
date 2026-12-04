@@ -72,7 +72,7 @@
 // └── is_empty()
 // │     └── Whether this level has orders
 // │
-
+use thiserror::Error;
 use std::collections::VecDeque;
 
 use crate::order::{OrderId, Quantity};
@@ -84,11 +84,15 @@ pub struct PriceLevel{
     pub total_quantity:Quantity,
 
 }
-#[derive(Debug)]
+#[derive(Debug, Error)]
 pub enum PriceLevelError {
+    #[error("Quantity overflow")]
     QuantityOverflow,
+    #[error("Quantity underflow")]
     QuantityUnderflow,
+    #[error("Quantity is zero")]
     ZeroQuantity,
+    #[error("Order not found")]
     OrderNotFound,
 }
 
@@ -168,7 +172,7 @@ impl PriceLevel{
         order_id: OrderId,
         quantity: Quantity
     )
-        -> Result<Option<OrderId>,PriceLevelError>
+        -> Result<OrderId,PriceLevelError>
     {
         let index = self
                             .orders
@@ -185,7 +189,14 @@ impl PriceLevel{
                                     .ok_or(QuantityUnderflow)?;
 
         self.total_quantity =new_quantity ;
-        Ok(self.orders.remove(index))
+        match self.orders.remove(index){
+            Some(ord_id)=>{
+                Ok(ord_id)
+            },
+            None=>{
+                Err(OrderNotFound)
+            }
+        }
     }
 
 
