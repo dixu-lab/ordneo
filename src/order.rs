@@ -45,6 +45,11 @@ pub struct OrderId(u64);
 pub struct ClientOrderId(String);
 #[derive(	Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct SequenceNumber(u64);
+impl SequenceNumber {
+    pub fn new(n: u64) -> Self { SequenceNumber(n) }
+    pub fn next(&self) -> u64 { self.0 + 1 }
+
+}
 #[derive(	Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Quantity(u64);
 impl Quantity {

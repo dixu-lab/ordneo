@@ -48,14 +48,18 @@
 // │
 
 use std::collections::{hash_map, HashMap};
+use thiserror::Error;
 use crate::order::{Order, OrderId};
 
 #[derive(Debug)]
 pub struct OrderStore{
     orders:HashMap<OrderId,Order>
 }
+#[derive(Debug,Error)]
 pub enum OrderStoreError{
+    #[error("order not found")]
     OrderDidNotFound,
+    #[error("Duplicate order")]
     DuplicateOrderId
 }
 impl OrderStore{
